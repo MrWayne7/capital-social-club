@@ -86,7 +86,7 @@ nav.hide{transform:translateY(-100%)}
   .links a{padding:1.05rem 0;border-bottom:1px solid var(--line);font-size:1.1rem}
   .burger{display:grid;place-items:center}.nav-r .btn-ghost{display:none}
 }
-@media(max-width:480px){.nav-r .btn{padding:.7rem .95rem}}
+@media(max-width:480px){.nav-r .btn{padding:.7rem .95rem}.logo b{font-size:1.5rem}.hero h1{font-size:clamp(2.9rem,13vw,4rem)}.acts,.extras{grid-template-columns:1fr 1fr}.ticket{position:relative;top:0}.step{padding:1.2rem}.level{gap:.8rem;padding:1.1rem}.level>*{min-width:0}.slots .chip>span{padding:.75rem .9rem}.t-extras li button{width:32px;height:32px}}
 
 /* HERO */
 .hero{position:relative;height:100svh;min-height:640px;overflow:hidden}
@@ -173,7 +173,9 @@ section{padding:clamp(90px,12vw,150px) 0;position:relative}
 /* RESERVA */
 .book{background:var(--bg2);border-block:1px solid var(--line)}
 .book-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:2.4rem;align-items:start}
-.steps{display:grid;gap:1.1rem}
+.steps{display:grid;gap:1.1rem;min-width:0}
+.book-grid>*,.steps>*,.step,.food>*,.school>*,.arrive>*,.events>*{min-width:0}
+html,body{max-width:100%;overflow-x:clip}
 .step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.6rem}
 .step-h{display:flex;align-items:center;gap:.8rem;margin-bottom:1.1rem}
 .step-h span{font-family:var(--disp);font-size:.65rem;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(242,234,217,.08);color:var(--gold);font-weight:700}
@@ -335,10 +337,10 @@ footer{border-top:1px solid var(--line);padding:60px 0 120px}
 .credit{margin-top:2.4rem;font-size:.75rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 
 /* FLOTANTES */
-.myplan{position:fixed;left:18px;bottom:18px;z-index:70;display:flex;align-items:center;gap:.6rem;padding:.75rem 1.1rem .75rem .8rem;border-radius:999px;background:var(--cream);color:#151515;font-weight:800;font-size:.85rem;box-shadow:0 14px 40px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .5s var(--ease)}
+.myplan{position:fixed;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));z-index:70;display:flex;align-items:center;gap:.6rem;padding:.75rem 1.1rem .75rem .8rem;border-radius:999px;background:var(--cream);color:#151515;font-weight:800;font-size:.85rem;box-shadow:0 14px 40px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .5s var(--ease)}
 .myplan.show{transform:none}
 .myplan b{display:grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--court);color:#fff;font-family:var(--disp);font-size:.72rem}
-.float-wa{position:fixed;right:18px;bottom:18px;z-index:70;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px rgba(37,211,102,.35);transition:transform .3s var(--ease)}
+.float-wa{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:70;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px rgba(37,211,102,.35);transition:transform .3s var(--ease)}
 .float-wa:hover{transform:scale(1.08) rotate(-6deg)}
 .float-wa svg{width:30px;height:30px;fill:#fff}
 .toast{position:fixed;left:50%;bottom:90px;z-index:90;transform:translate(-50%,30px);opacity:0;padding:.8rem 1.2rem;border-radius:999px;background:var(--card);border:1px solid var(--line2);font-weight:700;font-size:.85rem;pointer-events:none;transition:.4s var(--ease);display:flex;gap:.5rem;align-items:center}
@@ -378,7 +380,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 120px}
     <div class="nav-r">
       <a href="#carta" class="btn btn-ghost">Ver carta</a>
       <a href="#reservar" class="btn btn-ball">Reservar</a>
-      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="links"><iconify-icon icon="solar:hamburger-menu-bold-duotone"></iconify-icon></button>
+      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="links"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
     </div>
   </div>
 </nav>
@@ -902,7 +904,7 @@ if(!reduced&&supportsGL()&&innerWidth>0){
 let renderer;
 try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'})}catch(e){renderer=null}
 if(renderer){
-const DPR=Math.min(devicePixelRatio,innerWidth<700?1.5:1.75);
+const DPR=Math.min(devicePixelRatio,innerWidth<700?1.25:1.75);
 renderer.setPixelRatio(DPR);
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
 renderer.setClearColor(0x0a0b0a,1);
@@ -915,7 +917,7 @@ const track=(...o)=>{disposables.push(...o);return o[0]};
 /* Luz */
 scene.add(new THREE.HemisphereLight(0x8fb0ff,0x0a0b0a,.55));
 const key=new THREE.DirectionalLight(0xfff1d6,1.1);key.position.set(6,14,4);scene.add(key);
-[[-5.5,-9],[5.5,-9],[-5.5,9],[5.5,9],[-5.5,0],[5.5,0]].forEach(([x,z])=>{const p=new THREE.PointLight(0xfff0d0,14,22,1.6);p.position.set(x,6.4,z);scene.add(p)});
+(innerWidth<700?[[-5.5,-6],[5.5,6]]:[[-5.5,-9],[5.5,-9],[-5.5,9],[5.5,9],[-5.5,0],[5.5,0]]).forEach(([x,z])=>{const p=new THREE.PointLight(0xfff0d0,innerWidth<700?24:14,26,1.6);p.position.set(x,6.4,z);scene.add(p)});
 
 /* Suelo y cancha */
 const ground=new THREE.Mesh(track(new THREE.PlaneGeometry(120,120)),track(new THREE.MeshStandardMaterial({color:0x0d100e,roughness:.95})));
@@ -972,7 +974,7 @@ const trailGeo=track(new THREE.BufferGeometry());trailGeo.setAttribute('position
 const trail=new THREE.Points(trailGeo,track(new THREE.PointsMaterial({color:0xd7ff3a,size:.09,transparent:true,opacity:.45,depthWrite:false})));scene.add(trail);
 
 /* Polvo en la luz */
-const PN=260,pp=new Float32Array(PN*3);for(let i=0;i<PN;i++){pp[i*3]=(Math.random()-.5)*14;pp[i*3+1]=Math.random()*7;pp[i*3+2]=(Math.random()-.5)*24}
+const PN=innerWidth<700?120:260,pp=new Float32Array(PN*3);for(let i=0;i<PN;i++){pp[i*3]=(Math.random()-.5)*14;pp[i*3+1]=Math.random()*7;pp[i*3+2]=(Math.random()-.5)*24}
 const dustGeo=track(new THREE.BufferGeometry());dustGeo.setAttribute('position',new THREE.BufferAttribute(pp,3));
 const dust=new THREE.Points(dustGeo,track(new THREE.PointsMaterial({color:0xfff1d0,size:.035,transparent:true,opacity:.55,depthWrite:false})));scene.add(dust);
 
